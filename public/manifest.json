@@ -1,0 +1,16 @@
+{
+  "name": "CHENLLA — Watch. Create. Share.",
+  "short_name": "CHENLLA",
+  "description": "Watch. Create. Share. Discover videos, connect with amazing creators, and share your stories on CHENLLA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#168BE8",
+  "icons": [
+    {
+      "src": "/assets/aistudio/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+!.env.staging.example
+data/backups/
+staging_data/
+staging_uploads/
+*.tmp*
+uploads/videos/*
+!uploads/videos/.gitkeep
+

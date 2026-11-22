@@ -1,0 +1,42 @@
+[
+  {
+    "tokenHash": "156ef753c04dadfcc57f86fbd82c78966ee10985f522046ac865a290b3b05cdc",
+    "expiresAt": 1797005323000,
+    "revokedAt": "2026-11-11T16:08:43.527Z"
+  },
+  {
+    "tokenHash": "1bdf9e31f05e87a83f50afcdf230904f75970aa73109012e47eaa8df4e397650",
+    "expiresAt": 1797005498000,
+    "revokedAt": "2026-11-11T16:11:38.465Z"
+  },
+  {
+    "tokenHash": "62e471c44c7667d8b6974c7641cfdf8cc92d8b8b28de729904641621c9b1d88e",
+    "expiresAt": 1797084697000,
+    "revokedAt": "2026-11-12T14:11:37.456Z"
+  },
+  {
+    "tokenHash": "8ba202a35c40868de9739fa209e56c67298ebff65715eb1ed227a8e0106d28f3",
+    "expiresAt": 1797176478000,
+    "revokedAt": "2026-11-13T15:41:18.735Z"
+  },
+  {
+    "tokenHash": "dc529a041f140932f3021c3e1d5d1a126f6132384db4e5070cbcf0a33813f48c",
+    "expiresAt": 1797431858000,
+    "revokedAt": "2026-11-16T14:37:38.370Z"
+  },
+  {
+    "tokenHash": "c0ae4090d6ecaa626b54fad707e8aa0c964d0f20f2907206a8d764391372293d",
+    "expiresAt": 1797781354000,
+    "revokedAt": "2026-11-20T15:42:34.963Z"
+  },
+  {
+    "tokenHash": "81ff60a2f24bed603d8d5af229bf92cf317778c368c10ee6cc2d7913f89035af",
+    "expiresAt": 1797782202000,
+    "revokedAt": "2026-11-20T15:56:42.698Z"
+  },
+  {
+    "tokenHash": "9322e67b7957e4960c21e966351f852346a7eb7469cfd3261d4ea34b5445ceaf",
+    "expiresAt": 1797951391000,
+    "revokedAt": "2026-11-22T14:56:31.740Z"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "CHENLLA - Video Sharing Platform",
+  "description": "Watch. Create. Share. Discover videos, connect with amazing creators, and share your stories on CHENLLA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
