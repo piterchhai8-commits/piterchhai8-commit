@@ -32,17 +32,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="relative bg-slate-950 text-white overflow-hidden pt-12 pb-24 md:pb-14">
+    <footer className="relative w-full max-w-full bg-slate-950 text-white overflow-hidden pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-14">
       
       {/* Wave top banner inspired by the "Stay in Style" banner from the reference image */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
-        <div className="relative rounded-[24px] sm:rounded-[30px] bg-gradient-to-r from-[#168BE8] via-[#1b93f5] to-[#1272bf] p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
+        <div className="relative rounded-[24px] sm:rounded-[30px] bg-gradient-to-r from-[#168BE8] via-[#1b93f5] to-[#1272bf] p-5 min-[375px]:p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
           
           {/* Decorative shapes */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFC928]/25 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-[#F04444]/20 rounded-full blur-2xl pointer-events-none" />
 
-          <div className="relative z-10 text-center lg:text-left space-y-1">
+          <div className="relative z-10 min-w-0 text-center lg:text-left space-y-1">
             <span className="font-hand font-bold text-3xl sm:text-4xl text-[#FFC928]">
               Stay Inspired
             </span>
@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 px-5 py-3 rounded-full bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FFC928] shadow-sm"
+              className="w-full min-w-0 flex-1 px-5 py-3 rounded-full bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FFC928] shadow-sm"
             />
             <button
               type="submit"
@@ -88,12 +88,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-slate-800">
           
           {/* Col 1: CHENLLA Brand */}
-          <div className="col-span-2 space-y-4">
+          <div className="min-[360px]:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#168BE8] via-[#7C3AED] to-[#F04444] p-0.5 shadow-md">
                 <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">

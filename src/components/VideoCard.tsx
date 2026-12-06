@@ -44,7 +44,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
     <div 
       id={`video-card-${video.id}`}
       onClick={() => onWatch(video)}
-      className="group relative bg-white rounded-[18px] border border-slate-100/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden cursor-pointer transform hover:-translate-y-1"
+      className="group relative w-full min-w-0 max-w-full bg-white rounded-[18px] border border-slate-100/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden cursor-pointer transform hover:-translate-y-1"
     >
       {/* Thumbnail Container */}
       <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
@@ -85,30 +85,30 @@ export const VideoCard: React.FC<VideoCardProps> = ({
       </div>
 
       {/* Card Body */}
-      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
-        <div>
+      <div className="p-3.5 sm:p-4 flex-1 min-w-0 flex flex-col justify-between">
+        <div className="min-w-0">
           {/* Creator row */}
-          <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center justify-between gap-2 mb-2 min-w-0">
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 if (onCreatorClick) onCreatorClick(video.creator.id, e);
               }}
-              className="flex items-center gap-2 text-left group/creator hover:opacity-90"
+              className="flex-1 min-w-0 flex items-center gap-2 text-left group/creator hover:opacity-90"
             >
               <img
                 src={video.creator.avatar}
                 alt={video.creator.name}
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover ring-1 ring-slate-200 shrink-0"
               />
-              <div className="min-w-0">
+              <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-slate-800 truncate group-hover/creator:text-[#168BE8] flex items-center gap-1">
-                  {video.creator.name}
+                  <span className="truncate">{video.creator.name}</span>
                   {video.creator.verified && (
                     <CheckCircle2 className="w-3 h-3 text-[#168BE8] shrink-0" />
                   )}
                 </p>
-                <p className="text-[10px] text-slate-400">@{video.creator.handle}</p>
+                <p className="text-[10px] text-slate-400 truncate">@{video.creator.handle}</p>
               </div>
             </button>
 
@@ -134,7 +134,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 bottom-full mb-1 w-44 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-30 animate-in fade-in">
+                  <div className="absolute right-0 bottom-full mb-1 w-44 max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-30 animate-in fade-in">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
@@ -177,13 +177,13 @@ export const VideoCard: React.FC<VideoCardProps> = ({
         </div>
 
         {/* Video Stats */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 mt-2.5 pt-2 border-t border-slate-100">
           <span className="flex items-center gap-1 font-medium">
-            <Eye className="w-3.5 h-3.5 text-slate-400" />
+            <Eye className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             {(video.views >= 1000 ? `${(video.views / 1000).toFixed(0)}K` : video.views)} views
           </span>
           <span>•</span>
-          <span>{video.uploadDate}</span>
+          <span className="truncate">{video.uploadDate}</span>
         </div>
       </div>
     </div>

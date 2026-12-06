@@ -50,12 +50,12 @@ export const CategoryScroller: React.FC<CategoryScrollerProps> = ({
   };
 
   return (
-    <section className="py-8 sm:py-10 bg-white border-b border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="w-full max-w-full overflow-hidden py-8 sm:py-10 bg-white border-b border-slate-100">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header row with arrows */}
-        <div className="flex items-center justify-between mb-6">
-          <div>
+        <div className="flex items-center justify-between gap-3 mb-6 min-w-0">
+          <div className="min-w-0">
             <span className="font-hand font-bold text-2xl sm:text-3xl text-[#168BE8]">
               Browse Channels & Genres
             </span>
@@ -65,7 +65,7 @@ export const CategoryScroller: React.FC<CategoryScrollerProps> = ({
           </div>
 
           {/* Desktop Left/Right Controls */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <button
               onClick={() => scroll('left')}
               className="p-2 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shadow-xs"
@@ -86,7 +86,7 @@ export const CategoryScroller: React.FC<CategoryScrollerProps> = ({
         {/* Circular Categories List (horizontal scroll on mobile) */}
         <div
           ref={scrollRef}
-          className="flex items-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar pb-2 pt-1 scroll-smooth"
+          className="w-full min-w-0 flex items-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar pb-2 pt-1 scroll-smooth"
         >
           {/* "All" button */}
           <button

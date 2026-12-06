@@ -34,8 +34,8 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
   });
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="w-full max-w-full overflow-hidden py-12 sm:py-16 bg-[#F8FAFC]">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header & Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -53,7 +53,7 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="w-full max-w-full min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
             {[
               { id: 'all', label: 'All Videos', icon: Filter },
               { id: 'recent', label: 'Newest', icon: Clock },
@@ -88,7 +88,7 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
+          <div className="w-full grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
             {filteredVideos.map((video) => (
               <VideoCard
                 key={video.id}

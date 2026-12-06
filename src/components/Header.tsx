@@ -200,35 +200,35 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 sm:h-20">
+    <header className="sticky top-0 z-40 w-full max-w-full bg-white/95 backdrop-blur-md border-b border-slate-100 pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] transition-all">
+      <div className="w-full max-w-7xl mx-auto px-2.5 min-[375px]:px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-1 sm:gap-2 h-16 sm:h-20 min-w-0">
           
           {/* Left: Mobile hamburger & Logo */}
-          <div className="flex items-center gap-3 sm:gap-6">
+          <div className="flex items-center gap-1 min-[400px]:gap-2 sm:gap-5 min-w-0">
             <button
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
             </button>
 
             {/* CHENLLA Logo */}
             <button
               id="brand-logo-btn"
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-2.5 text-left group"
+              className="flex items-center gap-1 min-[400px]:gap-2 sm:gap-2.5 text-left group min-w-0"
             >
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#168BE8] via-[#7C3AED] to-[#F04444] p-0.5 shadow-md shadow-blue-500/15 group-hover:scale-105 transition-transform">
-                <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center relative overflow-hidden">
+              <div className="relative w-7 h-7 min-[400px]:w-8 min-[400px]:h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-[#168BE8] via-[#7C3AED] to-[#F04444] p-0.5 shadow-md shadow-blue-500/15 group-hover:scale-105 transition-transform shrink-0">
+                <div className="w-full h-full bg-white rounded-[10px] sm:rounded-[14px] flex items-center justify-center relative overflow-hidden">
                   <div className="absolute -right-2 -bottom-2 w-6 h-6 rounded-full bg-[#FFC928]/40 blur-sm" />
-                  <Play className="w-5 h-5 text-[#168BE8] fill-[#168BE8] ml-0.5 group-hover:text-[#F04444] group-hover:fill-[#F04444] transition-colors" />
+                  <Play className="w-3.5 h-3.5 min-[400px]:w-4 min-[400px]:h-4 sm:w-5 sm:h-5 text-[#168BE8] fill-[#168BE8] ml-0.5 group-hover:text-[#F04444] group-hover:fill-[#F04444] transition-colors" />
                 </div>
               </div>
-              <div className="flex flex-col">
-                <span className="font-display font-black text-2xl tracking-tight text-slate-900 leading-none">
+              <div className="flex flex-col min-w-0">
+                <span className="font-display font-black text-[15px] min-[360px]:text-base min-[390px]:text-lg min-[430px]:text-xl sm:text-2xl tracking-tight text-slate-900 leading-none whitespace-nowrap">
                   CHEN<span className="text-[#168BE8]">L</span><span className="text-[#F04444]">L</span><span className="text-[#FFC928]">A</span>
                 </span>
                 <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase mt-0.5 hidden sm:block">
@@ -239,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Center: Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 min-w-0">
             {[
               { tab: 'home', label: t.navHome },
               { tab: 'shorts', label: t.navShorts },
@@ -255,7 +255,7 @@ export const Header: React.FC<HeaderProps> = ({
                   key={tab}
                   id={`nav-link-${tab}`}
                   onClick={() => handleNavClick(tab as ActiveTab)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all relative ${
+                  className={`px-2.5 xl:px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold whitespace-nowrap transition-all relative ${
                     isActive
                       ? 'text-[#168BE8] bg-sky-50 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -271,7 +271,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right: Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-0.5 min-[360px]:gap-1 min-[414px]:gap-1.5 sm:gap-3 shrink-0">
             
             {/* Search Input (Desktop) */}
             <div ref={desktopSearchRef} className="hidden lg:flex items-center relative">
@@ -296,7 +296,7 @@ export const Header: React.FC<HeaderProps> = ({
                   loadRecentSearches();
                 }}
                 onKeyDown={handleSearchKeyDown}
-                className="w-56 xl:w-72 pl-10 pr-8 py-2 rounded-full text-sm bg-slate-100/90 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#168BE8] focus:bg-white transition-all"
+                className="w-40 xl:w-64 pl-10 pr-8 py-2 rounded-full text-sm bg-slate-100/90 border border-slate-200/80 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#168BE8] focus:bg-white transition-all"
               />
               {searchQuery && (
                 <button
@@ -406,14 +406,14 @@ export const Header: React.FC<HeaderProps> = ({
                 setSearchOpenMobile(!searchOpenMobile);
                 if (activeTab !== 'search') setActiveTab('search');
               }}
-              className="lg:hidden p-2 rounded-full text-slate-600 hover:bg-slate-100 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full text-slate-600 hover:bg-slate-100 transition-colors shrink-0"
               aria-label="Search"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-4 h-4 min-[414px]:w-5 min-[414px]:h-5" />
             </button>
 
             {/* Language Selector Dropdown */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 id="header-lang-btn"
                 onClick={() => {
@@ -421,15 +421,15 @@ export const Header: React.FC<HeaderProps> = ({
                   setProfileMenuOpen(false);
                   setNotificationsOpen(false);
                 }}
-                className="px-2.5 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1.5"
+                className="px-1.5 min-[414px]:px-2.5 py-1 sm:py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-[11px] sm:text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1 sm:gap-1.5"
                 aria-label="Change Language"
               >
-                <Globe className="w-3.5 h-3.5 text-[#168BE8]" />
+                <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#168BE8]" />
                 <span className="uppercase">{language}</span>
               </button>
 
               {langMenuOpen && (
-                <div className="absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 px-1.5 z-50 animate-in fade-in">
+                <div className="absolute right-0 mt-2 w-44 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 px-1.5 z-50 animate-in fade-in">
                   <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     Select Language
                   </div>
@@ -456,32 +456,33 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="header-upload-btn"
               onClick={onOpenUpload}
-              className="flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-[#168BE8] to-[#7C3AED] hover:from-[#1377c8] hover:to-[#6b31ce] text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="flex items-center gap-1.5 p-1.5 min-[414px]:px-2.5 min-[414px]:py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-[#168BE8] to-[#7C3AED] hover:from-[#1377c8] hover:to-[#6b31ce] text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all shrink-0"
+              aria-label={t.navUpload}
             >
               <Upload className="w-4 h-4" />
               <span className="hidden sm:inline">{t.navUpload}</span>
             </button>
 
             {/* Notifications Bell */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 id="header-notifications-btn"
                 onClick={() => {
                   setNotificationsOpen(!notificationsOpen);
                   setProfileMenuOpen(false);
                 }}
-                className="p-2 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors relative"
+                className="p-1.5 sm:p-2 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors relative"
                 aria-label="Notifications"
               >
-                <Bell className="w-5 h-5" />
+                <Bell className="w-4 h-4 min-[414px]:w-5 min-[414px]:h-5" />
                 {unreadNotifications > 0 && (
-                  <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-[#F04444] rounded-full ring-2 ring-white animate-pulse" />
+                  <span className="absolute top-0.5 right-0.5 min-[414px]:top-1 min-[414px]:right-1 w-2 h-2 min-[414px]:w-2.5 min-[414px]:h-2.5 bg-[#F04444] rounded-full ring-2 ring-white animate-pulse" />
                 )}
               </button>
 
               {/* Notifications Dropdown */}
               {notificationsOpen && (
-                <div className="absolute right-0 mt-3 w-80 sm:w-92 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-full sm:mt-3 sm:w-92 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-slate-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="flex items-center justify-between px-3 pb-2 border-b border-slate-100">
                     <span className="font-display font-bold text-slate-900 text-sm">Notifications</span>
                     <span className="text-[11px] font-semibold text-[#168BE8] bg-sky-50 px-2 py-0.5 rounded-full">
@@ -511,7 +512,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Profile Avatar & Menu */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 id="header-profile-btn"
                 onClick={() => {
@@ -524,13 +525,13 @@ export const Header: React.FC<HeaderProps> = ({
                 <img
                   src={user.avatar}
                   alt={user.name}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover shadow-xs border border-white"
+                  className="w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-xs border border-white"
                 />
               </button>
 
               {/* Profile Dropdown */}
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute right-0 mt-3 w-64 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-xl border border-slate-100 py-3 px-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="flex items-center gap-3 px-3 py-2 border-b border-slate-100 pb-3">
                     <img src={user.avatar} alt={user.name} className="w-11 h-11 rounded-full object-cover" />
                     <div className="min-w-0">
@@ -783,8 +784,8 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-18 bg-black/40 z-30 backdrop-blur-xs">
-          <div className="bg-white w-4/5 max-w-sm h-full p-6 shadow-2xl flex flex-col justify-between animate-in slide-in-from-left duration-200">
+        <div className="lg:hidden fixed inset-0 top-16 sm:top-20 bg-black/40 z-30 backdrop-blur-xs">
+          <div className="bg-white w-4/5 max-w-sm h-full p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-left duration-200">
             <div className="space-y-6">
               <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
                 <img src={user.avatar} alt={user.name} className="w-12 h-12 rounded-full object-cover" />

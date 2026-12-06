@@ -18,8 +18,8 @@ export const FeaturedCreators: React.FC<FeaturedCreatorsProps> = ({
 }) => {
   const { t } = useI18n();
   return (
-    <section className="py-12 sm:py-16 bg-white border-y border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="w-full max-w-full overflow-hidden py-12 sm:py-16 bg-white border-y border-slate-100">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
@@ -46,7 +46,7 @@ export const FeaturedCreators: React.FC<FeaturedCreatorsProps> = ({
         </div>
 
         {/* Creator Cards Grid - inspired by circular layout & cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {creators.slice(0, 8).map((creator, index) => {
             // Pick an accent gradient border inspired by blue, red, yellow, purple
             const borderGradients = [
@@ -62,7 +62,7 @@ export const FeaturedCreators: React.FC<FeaturedCreatorsProps> = ({
                 key={creator.id}
                 id={`creator-card-${creator.id}`}
                 onClick={() => onSelectCreator(creator.id)}
-                className="group relative bg-[#F8FAFC] hover:bg-white rounded-[20px] p-4 sm:p-5 border border-slate-100/90 hover:border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center cursor-pointer transform hover:-translate-y-1"
+                className="group relative min-w-0 w-full bg-[#F8FAFC] hover:bg-white rounded-[20px] p-4 sm:p-5 border border-slate-100/90 hover:border-slate-200 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center cursor-pointer transform hover:-translate-y-1"
               >
                 {/* Large circular avatar with gradient ring inspired by reference image */}
                 <div className={`relative p-1 rounded-full bg-gradient-to-tr ${borderGrad} shadow-md group-hover:scale-105 transition-transform duration-300 mb-3`}>
@@ -79,13 +79,13 @@ export const FeaturedCreators: React.FC<FeaturedCreatorsProps> = ({
                 </div>
 
                 {/* Creator info */}
-                <h3 className="font-display font-bold text-base text-slate-900 line-clamp-1 group-hover:text-[#168BE8] transition-colors">
+                <h3 className="font-display font-bold text-base text-slate-900 line-clamp-1 max-w-full group-hover:text-[#168BE8] transition-colors">
                   {creator.name}
                 </h3>
-                <p className="text-xs text-slate-500 font-medium">@{creator.handle}</p>
+                <p className="text-xs text-slate-500 font-medium truncate max-w-full">@{creator.handle}</p>
 
                 {/* Category Pill */}
-                <span className="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-white border border-slate-200/80 px-2.5 py-0.5 rounded-full">
+                <span className="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-white border border-slate-200/80 px-2.5 py-0.5 rounded-full truncate max-w-full">
                   {creator.category}
                 </span>
 

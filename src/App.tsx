@@ -483,13 +483,13 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
+    <div className="min-h-screen w-full max-w-full min-w-0 flex flex-col bg-white text-slate-900 font-sans">
       
       {/* Toast alert */}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-8 right-4 sm:right-8 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold flex items-center gap-2 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
-          <Sparkles className="w-4 h-4 text-[#FFC928]" />
-          <span>{toastMessage}</span>
+        <div className="fixed bottom-20 md:bottom-8 right-4 sm:right-8 max-w-[calc(100vw-2rem)] z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold flex items-center gap-2 border border-slate-700 animate-in fade-in slide-in-from-bottom-2">
+          <Sparkles className="w-4 h-4 text-[#FFC928] shrink-0" />
+          <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
@@ -508,11 +508,11 @@ export default function App() {
       />
 
       {/* Main Content Areas based on ActiveTab */}
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-full min-w-0">
         
         {/* VIEW 1: HOME FEED */}
         {activeTab === 'home' && (
-          <div>
+          <div className="w-full max-w-full min-w-0">
             {/* Bold Full-Width Hero Section */}
             <HeroSection
               featuredVideo={videos[0]}

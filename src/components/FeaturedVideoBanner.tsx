@@ -14,11 +14,11 @@ export const FeaturedVideoBanner: React.FC<FeaturedVideoBannerProps> = ({
   featuredVideo,
 }) => {
   return (
-    <section className="py-12 sm:py-16 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="w-full max-w-full py-12 sm:py-16 bg-white overflow-hidden">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Colorful Container inspired by the red brushed & yellow discount block from reference image */}
-        <div className="relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#F04444] via-[#ea3838] to-[#d92222] text-white p-6 sm:p-10 lg:p-14 overflow-hidden shadow-2xl shadow-red-500/20">
+        <div className="relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#F04444] via-[#ea3838] to-[#d92222] text-white p-5 min-[375px]:p-6 sm:p-10 lg:p-14 overflow-hidden shadow-2xl shadow-red-500/20">
           
           {/* Playful Yellow Brush Splash Background Shape */}
           <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FFC928]/30 blur-3xl pointer-events-none" />
@@ -33,16 +33,16 @@ export const FeaturedVideoBanner: React.FC<FeaturedVideoBannerProps> = ({
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column: Promo Text & Actions */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-7 min-w-0 space-y-5 text-center lg:text-left">
               
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-[#FFC928]" />
                 <span>FOR CREATORS & VISIONARIES</span>
               </div>
 
-              <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
+              <h2 className="font-display font-black text-2xl min-[375px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
                 Your Story Deserves
-                <span className="block font-hand font-bold text-[#FFC928] text-4xl sm:text-5xl md:text-6xl lg:text-7xl -mt-1">
+                <span className="block font-hand font-bold text-[#FFC928] text-3xl min-[375px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl -mt-1">
                   To Be Seen
                 </span>
               </h2>
@@ -88,7 +88,7 @@ export const FeaturedVideoBanner: React.FC<FeaturedVideoBannerProps> = ({
             </div>
 
             {/* Right Column: Large Video Preview Card */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0 w-full">
               <div 
                 id="promo-preview-card"
                 onClick={() => onWatchVideo(featuredVideo)}
@@ -116,15 +116,15 @@ export const FeaturedVideoBanner: React.FC<FeaturedVideoBannerProps> = ({
                 </div>
 
                 <div className="p-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <img
                       src={featuredVideo.creator.avatar}
                       alt={featuredVideo.creator.name}
-                      className="w-10 h-10 rounded-full object-cover ring-2 ring-[#FFC928]"
+                      className="w-10 h-10 rounded-full object-cover ring-2 ring-[#FFC928] shrink-0"
                     />
-                    <div className="min-w-0">
+                    <div className="flex-1 min-w-0">
                       <p className="text-white font-bold text-sm truncate">{featuredVideo.title}</p>
-                      <p className="text-xs text-slate-300">By {featuredVideo.creator.name} • {(featuredVideo.views/1000).toFixed(0)}K views</p>
+                      <p className="text-xs text-slate-300 truncate">By {featuredVideo.creator.name} • {(featuredVideo.views/1000).toFixed(0)}K views</p>
                     </div>
                   </div>
                 </div>

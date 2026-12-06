@@ -388,7 +388,7 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Main Column: Video Player & Meta & Comments */}
-          <div className={`${theaterMode ? 'lg:col-span-12' : 'lg:col-span-8'} space-y-6`}>
+          <div className={`${theaterMode ? 'lg:col-span-12' : 'lg:col-span-8'} min-w-0 space-y-6`}>
             
             {/* Custom Responsive Video Player Container */}
             <div
@@ -956,7 +956,7 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
                     onClick={() => onWatchVideo(rel)}
                     className="group flex gap-3 p-1.5 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    <div className="relative w-36 sm:w-40 aspect-video rounded-xl overflow-hidden bg-slate-900 shrink-0">
+                    <div className="relative w-28 min-[375px]:w-36 sm:w-40 aspect-video rounded-xl overflow-hidden bg-slate-900 shrink-0">
                       <img
                         src={rel.thumbnail}
                         alt={rel.title}
