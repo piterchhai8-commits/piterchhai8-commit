@@ -38,5 +38,10 @@
     "tokenHash": "9322e67b7957e4960c21e966351f852346a7eb7469cfd3261d4ea34b5445ceaf",
     "expiresAt": 1797951391000,
     "revokedAt": "2026-11-22T14:56:31.740Z"
+  },
+  {
+    "tokenHash": "abebebcb06432c7acf58d06af6912141cfb891c3ce2c11e530e24a08ebfb7981",
+    "expiresAt": 1799083560000,
+    "revokedAt": "2026-12-05T17:26:01.077Z"
   }
 ]
