@@ -11,7 +11,7 @@
 | Item | Specification / Command | Notes |
 | :--- | :--- | :--- |
 | **Node.js Engine** | `>= 20.0.0` | Verified locally on **Node `v22.23.2`** and **npm `10.9.8`** (`package.json` `engines.node`) |
-| **Clean Dependency Install** | `npm ci --legacy-peer-deps` | Reproduces exact locked tree from `package-lock.json` (required due to `vite@8.3.0` optional `esbuild` peer constraint) |
+| **Clean Dependency Install** | `npm ci --legacy-peer-deps --include=dev` | Reproduces exact locked tree from `package-lock.json` even when `NODE_ENV=production` is set during build (`--legacy-peer-deps` required due to `vite@8.4.1` optional `esbuild` peer constraint) |
 | **TypeScript Validation** | `npm run lint` (`tsc --noEmit`) | Zero-error static verification prior to build |
 | **Production Build** | `npm run build` | Runs `vite build` (`dist/`) + `esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs` |
 | **Server Start** | `npm start` (`node dist/server.cjs`) | Binds `0.0.0.0:${PORT:-3000}` |
@@ -131,4 +131,4 @@ Configure these variable **NAMES** in your staging environment or secret manager
    - Stop the failed release process.
    - Check out / redeploy the previous known-good release artifact (`dist/` + `package-lock.json`).
    - Restore `$DATA_DIR` and `$UPLOADS_DIR` from the pre-deploy archive created in Section 5.1 if schema/data was touched.
-   - Re-run `npm ci --legacy-peer-deps && npm run build && npm start` and verify `/api/health/ready`.
+   - Re-run `npm ci --legacy-peer-deps --include=dev && npm run build && npm start` and verify `/api/health/ready`.

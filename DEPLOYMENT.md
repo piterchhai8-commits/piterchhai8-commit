@@ -360,9 +360,9 @@ This guide provides instructions for deploying CHENLLA on Render's Free tier wit
 In the Render Web Service configuration, set the following commands:
 - **Build Command**:
   ```bash
-  npm run build
+  npm ci --legacy-peer-deps --include=dev && npm run build
   ```
-  *(Compiles client React bundles with Vite into `dist/` and bundles `server.ts` into `dist/server.cjs`)*
+  *(Installs locked dependencies even when `NODE_ENV=production` is set, compiles client React bundles with Vite into `dist/`, and bundles `server.ts` into `dist/server.cjs`)*
 - **Start Command**:
   ```bash
   npm start
@@ -406,7 +406,7 @@ You can deploy and manage CHENLLA entirely using Google Chrome or any browser on
    - **Region**: Choose the region closest to you (e.g. Singapore, Oregon, Frankfurt).
    - **Branch**: Select `main`.
    - **Runtime**: Select **Node**.
-   - **Build Command**: Enter `npm run build`.
+   - **Build Command**: Enter `npm ci --legacy-peer-deps --include=dev && npm run build`.
    - **Start Command**: Enter `npm start`.
    - **Instance Type**: Select **Free** ($0/month).
 4. **Step 4: Add Environment Variables**
@@ -418,7 +418,7 @@ You can deploy and manage CHENLLA entirely using Google Chrome or any browser on
      - `CHENLLA_DOMAIN` = `onrender.com`
 5. **Step 5: Deploy**
    - Tap **Create Web Service**.
-   - Render will automatically trigger the build pipeline (`npm run build`), install production packages, and launch `node dist/server.cjs`.
+   - Render will automatically trigger the build pipeline (`npm ci --legacy-peer-deps --include=dev && npm run build`), install locked packages, and launch `node dist/server.cjs`.
    - Monitor the deploy log in your browser. Once you see `CHENLLA Engine running on http://0.0.0.0:10000`, tap the assigned URL at the top left to view your live app!
 
 ### 15.6 Free-Tier Video Storage & Persistent Database Plan ($0/Month)
