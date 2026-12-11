@@ -23,6 +23,7 @@ import {
   imageUploadMiddleware,
   validateAndCleanUpload,
   streamVideoFile, 
+  MAX_THUMBNAIL_SIZE_BYTES,
   UPLOADS_DIR, 
   VIDEOS_DIR, 
   HLS_DIR,
@@ -758,16 +759,12 @@ app.get('/api/videos/:id', optionalAuth, (req: AuthRequest, res) => {
 });
 
 // Real Video Upload (Multipart file handling + metadata extraction + processing flow)
-app.post(
-  '/api/videos/upload',
-  requireAuth,
-  requireCreator,
+app.post('/api/videos/upload', requireAuth, requireCreator, (req: AuthRequest, res) => {
   uploadMiddleware.fields([
     { name: 'video', maxCount: 1 },
     { name: 'thumbnail', maxCount: 1 }
-  ]),
-  async (req: AuthRequest, res) => {
-    const files = req.files as { [fieldname: string]: Express.Multer.File[] };
+  ])(req, res, async (uploadErr: any) => {
+    const files = (req.files as { [fieldname: string]: Express.Multer.File[] }) || {};
     const cleanupUploadedFiles = () => {
       if (files?.video?.[0]?.path && fs.existsSync(files.video[0].path)) {
         try { fs.unlinkSync(files.video[0].path); } catch {}
@@ -776,6 +773,11 @@ app.post(
         try { fs.unlinkSync(files.thumbnail[0].path); } catch {}
       }
     };
+
+    if (uploadErr) {
+      cleanupUploadedFiles();
+      return res.status(400).json({ error: uploadErr.message || 'Invalid upload payload' });
+    }
 
     try {
       if (req.user!.publishingSuspended || req.user!.restrictions?.canUpload === false) {
@@ -799,6 +801,12 @@ app.post(
       }
 
       if (thumbnailFile) {
+        if (thumbnailFile.size > MAX_THUMBNAIL_SIZE_BYTES) {
+          cleanupUploadedFiles();
+          return res.status(400).json({
+            error: `Thumbnail file size exceeds ${Math.round(MAX_THUMBNAIL_SIZE_BYTES / (1024 * 1024))}MB limit`
+          });
+        }
         const tCheck = validateAndCleanUpload(thumbnailFile, 'thumbnail');
         if (!tCheck.valid) {
           cleanupUploadedFiles();
@@ -816,12 +824,19 @@ app.post(
       const videoFilename = path.basename(videoFile.path);
       let videoUrl = activeStorageProvider.getPublicVideoUrl(videoFilename, visibility === 'private');
 
-      // Thumbnail handling: uploaded file or selected preset
+      // Thumbnail handling: uploaded custom/generated file takes priority over preset
       let thumbnailUrl = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&auto=format&fit=crop&q=80';
       if (thumbnailFile) {
         thumbnailUrl = activeStorageProvider.getPublicThumbnailUrl(path.basename(thumbnailFile.path));
-      } else if (req.body.presetThumbnail) {
-        thumbnailUrl = req.body.presetThumbnail;
+      } else if (typeof req.body.presetThumbnail === 'string') {
+        const candidatePreset = req.body.presetThumbnail.trim();
+        if (
+          candidatePreset.startsWith('https://') ||
+          candidatePreset.startsWith('http://') ||
+          candidatePreset.startsWith('/uploads/')
+        ) {
+          thumbnailUrl = candidatePreset;
+        }
       }
 
       // If activeStorageProvider is cloud storage (R2/S3), upload files
@@ -923,8 +938,8 @@ app.post(
       console.error('[Upload Error]', err);
       res.status(500).json({ error: err.message || 'Upload processing failed' });
     }
-  }
-);
+  });
+});
 
 // Edit Video Metadata
 app.put('/api/videos/:id', requireAuth, (req: AuthRequest, res) => {
@@ -1032,24 +1047,27 @@ app.post('/api/videos/:id/unpublish', requireAuth, requireCreator, (req: AuthReq
 });
 
 // Upload/Update Custom Thumbnail
-app.post(
-  '/api/videos/:id/thumbnail',
-  requireAuth,
-  requireCreator,
-  uploadMiddleware.single('thumbnail'),
-  (req: AuthRequest, res) => {
-    const video = dbService.getVideoById(req.params.id);
-    if (!video) {
+app.post('/api/videos/:id/thumbnail', requireAuth, requireCreator, (req: AuthRequest, res) => {
+  imageUploadMiddleware.single('thumbnail')(req, res, async (uploadErr: any) => {
+    const cleanupThumb = () => {
       if (req.file?.path && fs.existsSync(req.file.path)) {
         try { fs.unlinkSync(req.file.path); } catch {}
       }
+    };
+
+    if (uploadErr) {
+      cleanupThumb();
+      return res.status(400).json({ error: uploadErr.message || 'Thumbnail upload failed' });
+    }
+
+    const video = dbService.getVideoById(req.params.id);
+    if (!video) {
+      cleanupThumb();
       return res.status(404).json({ error: 'Video not found' });
     }
 
     if (video.creatorId !== req.user!.id && req.user!.role !== 'admin') {
-      if (req.file?.path && fs.existsSync(req.file.path)) {
-        try { fs.unlinkSync(req.file.path); } catch {}
-      }
+      cleanupThumb();
       return res.status(403).json({ error: 'You are not authorized to update this video thumbnail' });
     }
 
@@ -1057,20 +1075,31 @@ app.post(
       return res.status(400).json({ error: 'No thumbnail file uploaded' });
     }
 
+    if (req.file.size > MAX_THUMBNAIL_SIZE_BYTES) {
+      cleanupThumb();
+      return res.status(400).json({
+        error: `Thumbnail file size exceeds ${Math.round(MAX_THUMBNAIL_SIZE_BYTES / (1024 * 1024))}MB limit`
+      });
+    }
+
     const tCheck = validateAndCleanUpload(req.file, 'thumbnail');
     if (!tCheck.valid) {
       return res.status(400).json({ error: tCheck.error || 'Thumbnail file signature mismatch' });
     }
 
-    const thumbUrl = `/uploads/thumbnails/${path.basename(req.file.path)}`;
+    const thumbFilename = path.basename(req.file.path);
+    if (activeStorageProvider.providerType === 'r2' && activeStorageProvider.uploadLocalFile) {
+      await activeStorageProvider.uploadLocalFile(req.file.path, `thumbnails/${thumbFilename}`, req.file.mimetype || 'image/jpeg');
+    }
+    const thumbUrl = activeStorageProvider.getPublicThumbnailUrl(thumbFilename);
     const updated = dbService.updateVideo(req.params.id, {
       thumbnail: thumbUrl,
       thumbnailUrl: thumbUrl
     });
 
     res.json({ video: updated, thumbnailUrl: thumbUrl, message: 'Thumbnail updated successfully' });
-  }
-);
+  });
+});
 
 // Creator Drafts: List all drafts for authenticated creator
 app.get('/api/creator/drafts', requireAuth, requireCreator, (req: AuthRequest, res) => {

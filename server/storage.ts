@@ -97,6 +97,10 @@ export const imageUploadMiddleware = multer({
   }
 });
 
+const parsedMaxThumbMb = parseInt(process.env.MAX_THUMBNAIL_SIZE_MB || '10', 10);
+export const MAX_THUMBNAIL_SIZE_BYTES =
+  (Number.isFinite(parsedMaxThumbMb) && parsedMaxThumbMb > 0 ? parsedMaxThumbMb : 10) * 1024 * 1024;
+
 // -------------------------------------------------------------
 // MAGIC BYTE SIGNATURE VALIDATION (SEC-04)
 // Inspects first 64 bytes on disk to confirm genuine file formats

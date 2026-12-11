@@ -4,7 +4,7 @@
       "id": "usr_admin",
       "name": "CHENLLA Studio",
       "email": "admin@chenlla.com",
-      "passwordHash": "$2b$10$l6vFcKH5e3.Z546sekZ9vuuc5YNlj7UjAAilfCVlVzsluK8K2Czly",
+      "passwordHash": "$2b$10$1A1zcfnB1j8YBllOXd8/TuG8cHHoB.l7qQDP0TiRTI0Xug7kEYcmi",
       "handle": "chenlla",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
       "bio": "Official CHENLLA Studio channel broadcasting 4K original documentaries and creator showcases.",
@@ -313,6 +313,19 @@
       "subscribersCount": 0,
       "followingCount": 0,
       "createdAt": "2026-11-12T14:12:25.192Z"
+    },
+    {
+      "id": "usr_1796997556277_xawk1",
+      "name": "Standard Viewer",
+      "email": "standard_user_1796997556176@chenlla.com",
+      "passwordHash": "$2b$10$vvAy1z8DuY9RT/EeD9iK7OvUhcUK.ie4UuK3iGWcm9hFbs0GBV066",
+      "handle": "viewer_1796997556176",
+      "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=viewer_1796997556176",
+      "role": "user",
+      "verified": false,
+      "subscribersCount": 0,
+      "followingCount": 0,
+      "createdAt": "2026-12-11T13:59:16.277Z"
     }
   ],
   "videos": [
@@ -423,7 +436,7 @@
       ],
       "duration": "18:42",
       "durationSec": 1122,
-      "views": 142000,
+      "views": 142001,
       "uploadDate": "4 days ago",
       "likes": 11800,
       "dislikes": 60,
@@ -513,7 +526,7 @@
       ],
       "duration": "11:50",
       "durationSec": 710,
-      "views": 210001,
+      "views": 210002,
       "uploadDate": "1 week ago",
       "likes": 18900,
       "dislikes": 120,
@@ -830,10 +843,32 @@
       "videoIds": [],
       "createdAt": "2026-11-12T14:12:24.745Z",
       "updatedAt": "2026-11-12T14:12:24.745Z"
+    },
+    {
+      "id": "pl_1796997555862_kf5a",
+      "userId": "usr_admin",
+      "title": "Deployment Test Playlist 1796997555858",
+      "description": "Persistence verification",
+      "isPrivate": false,
+      "visibility": "public",
+      "thumbnailUrl": "",
+      "videoIds": [],
+      "createdAt": "2026-12-11T13:59:15.862Z",
+      "updatedAt": "2026-12-11T13:59:15.862Z"
     }
   ],
   "watchHistory": [],
   "notifications": [
+    {
+      "id": "notif_1796997556310_dx53",
+      "createdAt": "Just now",
+      "read": false,
+      "userId": "usr_admin",
+      "type": "video_processed",
+      "title": "Upload Successful",
+      "message": "Your video \"Streaming Verification Video\" has been processed and published!",
+      "link": "/watch/vid_1796997556307_mqih"
+    },
     {
       "id": "notif_1794492745218_zd7v",
       "createdAt": "Just now",
@@ -1066,10 +1101,47 @@
       "videoId": "vid-5",
       "viewerKey": "usr_admin",
       "timestamp": 1794492661419
+    },
+    {
+      "id": "vl_1796996981203_dn4a",
+      "videoId": "vid-5",
+      "viewerKey": "203.144.92.70, 169.254.169.126",
+      "timestamp": 1796996981203
+    },
+    {
+      "id": "vl_1796996987136_e8u2",
+      "videoId": "vid-3",
+      "viewerKey": "203.144.92.70, 169.254.169.126",
+      "timestamp": 1796996987136
     }
   ],
   "searchHistory": [],
   "auditLogs": [
+    {
+      "id": "aud_1796997556333_1s85",
+      "createdAt": "2026-12-11T13:59:16.333Z",
+      "adminId": "usr_admin",
+      "adminEmail": "admin@chenlla.com",
+      "action": "video_moderation_removed",
+      "targetType": "video",
+      "targetId": "vid_1796997556307_mqih",
+      "targetTitle": "Streaming Verification Video",
+      "details": "Video moderation status changed to removed",
+      "reason": "Test moderation block",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "aud_1796997556174_pkvx",
+      "createdAt": "2026-12-11T13:59:16.174Z",
+      "adminId": "usr_admin",
+      "adminEmail": "admin@chenlla.com",
+      "action": "database_backup_created",
+      "targetType": "system",
+      "targetId": "chenlla_backup_2026-12-11T13-59-16-172Z.json",
+      "details": "Created snapshot with 95 records",
+      "reason": "Admin snapshot trigger",
+      "ip": "127.0.0.1"
+    },
     {
       "id": "aud_1794492745241_v8nw",
       "createdAt": "2026-11-12T14:12:25.241Z",
